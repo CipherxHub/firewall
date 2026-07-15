@@ -1,0 +1,52 @@
+{
+  "rules": [
+    {
+      "id": 1,
+      "name": "Block malicious IP",
+      "action": "drop",
+      "direction": "both",
+      "src_ip": "192.168.1.100",
+      "enabled": true
+    },
+    {
+      "id": 2,
+      "name": "Block port scan on common ports",
+      "action": "drop",
+      "direction": "inbound",
+      "dst_port": "1-1024",
+      "protocol": "tcp",
+      "enabled": true
+    },
+    {
+      "id": 3,
+      "name": "Allow DNS",
+      "action": "accept",
+      "direction": "outbound",
+      "dst_port": "53",
+      "protocol": "udp",
+      "enabled": true
+    },
+    {
+      "id": 4,
+      "name": "Allow HTTP/HTTPS",
+      "action": "accept",
+      "direction": "outbound",
+      "dst_port": "80,443",
+      "protocol": "tcp",
+      "enabled": true
+    },
+    {
+      "id": 5,
+      "name": "Block SYN flood",
+      "action": "drop",
+      "direction": "inbound",
+      "protocol": "tcp",
+      "tcp_flags": "SYN",
+      "rate_limit": "10/second",
+      "enabled": true
+    }
+  ],
+  "default_action": "accept",
+  "log_blocked": true,
+  "log_accepted": false
+}
